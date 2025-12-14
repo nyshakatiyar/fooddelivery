@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Food Delivery Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-green-100 to-white min-h-screen font-sans">
+  <header class="bg-green-600 text-white p-6 shadow-md">
+    <h1 class="text-3xl font-bold text-center">🍔 Food Delivery Dashboard</h1>
+    <p class="text-center mt-2">Manage Customers, Restaurants, Menus & Orders</p>
+  </header>
+
+  <main class="p-8 max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+
+      <a href="customers.html" class="bg-white p-6 rounded-xl shadow hover:shadow-lg hover:bg-green-50 transition duration-200 flex flex-col items-center">
+        <i class="fas fa-user text-blue-500 text-4xl mb-2"></i>
+        <h2 class="text-xl font-semibold text-gray-700">Customers</h2>
+        <p class="text-gray-500 text-sm mt-2 text-center">Add, View, Edit & Delete Customer Info</p>
+      </a>
+
+      <a href="restaurants.html" class="bg-white p-6 rounded-xl shadow hover:shadow-lg hover:bg-green-50 transition duration-200 flex flex-col items-center">
+        <i class="fas fa-store text-yellow-500 text-4xl mb-2"></i>
+        <h2 class="text-xl font-semibold text-gray-700">Restaurants</h2>
+        <p class="text-gray-500 text-sm mt-2 text-center">Manage Restaurant Data</p>
+      </a>
+
+      <a href="menu.html" class="bg-white p-6 rounded-xl shadow hover:shadow-lg hover:bg-green-50 transition duration-200 flex flex-col items-center">
+        <i class="fas fa-utensils text-red-500 text-4xl mb-2"></i>
+        <h2 class="text-xl font-semibold text-gray-700">Menu</h2>
+        <p class="text-gray-500 text-sm mt-2 text-center">Add or Update Menu Items</p>
+      </a>
+
+      <a href="cart.html" class="bg-white p-6 rounded-xl shadow hover:shadow-lg hover:bg-green-50 transition duration-200 flex flex-col items-center">
+        <i class="fas fa-shopping-cart text-purple-500 text-4xl mb-2"></i>
+        <h2 class="text-xl font-semibold text-gray-700">Cart</h2>
+        <p class="text-gray-500 text-sm mt-2 text-center">Manage Cart Operations</p>
+      </a>
+
+      <a href="orders.html" class="bg-white p-6 rounded-xl shadow hover:shadow-lg hover:bg-green-50 transition duration-200 flex flex-col items-center">
+        <i class="fas fa-receipt text-indigo-500 text-4xl mb-2"></i>
+        <h2 class="text-xl font-semibold text-gray-700">Orders</h2>
+        <p class="text-gray-500 text-sm mt-2 text-center">Track and Manage Orders</p>
+      </a>
+
+    </div>
+  </main>
+
+  <footer class="text-center text-gray-500 py-4 mt-10">
+    &copy; 2025 Food Delivery System. All rights reserved.
+  </footer>
+</body>
+</html>

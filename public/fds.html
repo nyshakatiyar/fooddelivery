@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Foodie Express 🍕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Raleway', sans-serif;
+      background: linear-gradient(to right, #fdfbfb, #ebedee);
+      color: #333;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+      background-color: #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header h1 {
+      font-size: 28px;
+    }
+
+    nav button {
+      margin-left: 10px;
+      padding: 10px 16px;
+      border: none;
+      background-color: #ff6b6b;
+      color: white;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+    }
+
+    nav button:hover {
+      background-color: #ff4b4b;
+      transform: scale(1.05);
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 50px auto;
+      padding: 30px;
+      background: white;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      border-radius: 16px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    input[type="email"], input[type="password"] {
+      width: 100%;
+      padding: 12px 15px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      transition: 0.2s ease;
+    }
+
+    input:focus {
+      border-color: #ff6b6b;
+      outline: none;
+    }
+
+    .login-btn {
+      width: 100%;
+      background-color: #ff6b6b;
+      border: none;
+      padding: 12px;
+      margin-top: 20px;
+      color: white;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .login-btn:hover {
+      background-color: #ff4b4b;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+      font-size: 14px;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🍕 Foodie Express</h1>
+    <nav>
+      <button onclick="location.href='#login'">Login</button>
+      <button onclick="location.href='#signup'">Signup</button>
+      <button onclick="location.href='#menu'">Restaurant Menu</button>
+      <button onclick="location.href='#cart'">Cart</button>
+      <button onclick="location.href='#track'">Order Tracking</button>
+    </nav>
+  </header>
+
+  <div class="container" id="login">
+    <h2>Login</h2>
+    <form onsubmit="return handleLogin(event)">
+      <input type="email" placeholder="Email" required>
+      <input type="password" placeholder="Password" required>
+      <button class="login-btn">Login</button>
+    </form>
+  </div>
+
+  <footer>
+    &copy; 2025 Foodie Express. All rights reserved 🍔
+  </footer>
+
+  <script>
+    function handleLogin(e) {
+      e.preventDefault();
+      alert("✨ Logging you in... (This can be connected to backend later)");
+      return false;
+    }
+  </script>
+</body>
+</html>

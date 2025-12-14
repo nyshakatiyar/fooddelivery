@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>YumDrop - Food Delivery System</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            background-color: #fefae0;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #d62828;
+            color: white;
+            padding: 20px 0;
+            font-size: 28px;
+        }
+
+        nav {
+            background-color: #fcbf49;
+            padding: 15px;
+        }
+
+        nav button {
+            margin: 5px 10px;
+            padding: 10px 18px;
+            background-color: #003049;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        nav button:hover {
+            background-color: #001f2d;
+        }
+
+        #content {
+            padding: 30px;
+        }
+
+        input, form button {
+            margin: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            margin: 15px 0;
+        }
+
+        .menu-item {
+            background-color: #fff3c4;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        footer {
+            margin-top: 50px;
+            padding: 15px;
+            background-color: #d62828;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <header>YumDrop - Online Food Delivery</header>
+
+    <nav>
+        <button onclick="goTo('home')">🏠 Home</button>
+        <button onclick="goTo('restaurants')">🍽️ View Restaurants</button>
+        <button onclick="goTo('register')">🧑‍💻 Register</button>
+        <button onclick="goTo('track')">📦 Track Order</button>
+    </nav>
+
+    <div id="content">
+        <h2>Welcome to YumDrop!</h2>
+        <p>Your food, just a click away. Explore, Order, and Enjoy!</p>
+    </div>
+
+    <footer>
+        &copy; 2025 YumDrop Inc. | Powered by your awesome ER diagram 💻🍕
+    </footer>
+
+    <script>
+        function goTo(page) {
+            const content = document.getElementById('content');
+
+            if (page === 'home') {
+                content.innerHTML = `
+                    <h2>Welcome to YumDrop!</h2>
+                    <p>Your food, just a click away. Explore, Order, and Enjoy!</p>
+                `;
+            }
+
+            else if (page === 'restaurants') {
+                content.innerHTML = `
+                    <h2>Available Restaurants</h2>
+                    <ul>
+                        <li class="menu-item">Pizza Planet 🍕 - <button onclick="viewMenu('Pizza Planet')">View Menu</button></li>
+                        <li class="menu-item">Biryani House 🍛 - <button onclick="viewMenu('Biryani House')">View Menu</button></li>
+                        <li class="menu-item">Sushi Hub 🍣 - <button onclick="viewMenu('Sushi Hub')">View Menu</button></li>
+                    </ul>
+                `;
+            }
+
+            else if (page === 'register') {
+                content.innerHTML = `
+                    <h2>Register as a Customer</h2>
+                    <form onsubmit="registerCustomer(event)">
+                        <input type="text" placeholder="Full Name" id="name" required><br>
+                        <input type="email" placeholder="Email" id="email" required><br>
+                        <input type="text" placeholder="Phone Number" id="phone" required><br>
+                        <input type="text" placeholder="Delivery Address" id="address" required><br>
+                        <button type="submit">Register</button>
+                    </form>
+                `;
+            }
+
+            else if (page === 'track') {
+                content.innerHTML = `
+                    <h2>Track Your Order</h2>
+                    <input type="text" placeholder="Enter Order ID" id="orderId">
+                    <button onclick="trackOrder()">Track</button>
+                    <p id="deliveryStatus"></p>
+                `;
+            }
+        }
+
+        function viewMenu(restaurant) {
+            const content = document.getElementById('content');
+            content.innerHTML = `
+                <h2>${restaurant} - Menu</h2>
+                <ul>
+                    <li class="menu-item">Margherita Pizza - ₹299 <button onclick="addToCart('Margherita Pizza')">Add</button></li>
+                    <li class="menu-item">Pepperoni Pizza - ₹349 <button onclick="addToCart('Pepperoni Pizza')">Add</button></li>
+                    <li class="menu-item">Garlic Bread - ₹149 <button onclick="addToCart('Garlic Bread')">Add</button></li>
+                </ul>
+                <button onclick="goTo('restaurants')">🔙 Back to Restaurants</button>
+            `;
+        }
+
+        function registerCustomer(event) {
+            event.preventDefault();
+            const name = document.getElementById("name").value;
+            alert("Welcome to YumDrop, " + name + "! You’re all set to order.");
+        }
+
+        function trackOrder() {
+            const orderId = document.getElementById('orderId').value;
+            document.getElementById('deliveryStatus').innerText = `Order #${orderId} is on the way 🚚💨`;
+        }
+
+        function addToCart(item) {
+            alert(item + " added to your cart 🛒");
+        }
+    </script>
+
+</body>
+</html>

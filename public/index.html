@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Food Delivery System</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #fff5e6, #ffe6e6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    header {
+      width: 100%;
+      background-color: #ff4d4d;
+      color: white;
+      padding: 1.2em;
+      text-align: center;
+      font-size: 1.8em;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+      margin: 1.5em 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-btn {
+      padding: 0.7em 1.2em;
+      background-color: white;
+      border: 2px solid #ff4d4d;
+      color: #ff4d4d;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s ease;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      background-color: #ff4d4d;
+      color: white;
+    }
+
+    .form-container {
+      background: white;
+      padding: 2em;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      max-width: 800px;
+      width: 90%;
+      margin-bottom: 2em;
+      display: none;
+      animation: fadeIn 0.4s ease-in-out;
+    }
+
+    .form-container.active {
+      display: block;
+    }
+
+    h2 {
+      margin-top: 0;
+      text-align: center;
+      font-size: 1.5em;
+      color: #333;
+      margin-bottom: 1em;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 0.9em;
+      margin: 0.6em 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1em;
+      transition: 0.2s ease-in-out;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: #ff4d4d;
+      outline: none;
+      box-shadow: 0 0 8px rgba(255, 77, 77, 0.2);
+    }
+
+    button {
+      padding: 0.9em;
+      background-color: #ff4d4d;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin-top: 1em;
+    }
+
+    button:hover {
+      background-color: #e63c3c;
+    }
+
+    .action-btn {
+      padding: 0.5em 1em;
+      margin: 0.2em;
+      font-size: 0.8em;
+    }
+
+    .edit-btn {
+      background-color: #4CAF50;
+    }
+
+    .edit-btn:hover {
+      background-color: #45a049;
+    }
+
+    .delete-btn {
+      background-color: #f44336;
+    }
+
+    .delete-btn:hover {
+      background-color: #d32f2f;
+    }
+
+    .view-btn {
+      background-color: #2196F3;
+    }
+
+    .view-btn:hover {
+      background-color: #0b7dda;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1em 0;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #ff4d4d;
+      color: white;
+    }
+
+    tr:hover {
+      background-color: #f5f5f5;
+    }
+
+    .search-container {
+      margin: 1em 0;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 70%;
+      padding: 0.8em;
+    }
+
+    .search-btn {
+      width: 28%;
+      margin-left: 2%;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 1em;
+    }
+
+    .form-group {
+      flex: 1;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>🍽️ Food Delivery System</header>
+
+  <nav>
+    <button class="nav-btn active" onclick="showForm('customer')">Customer</button>
+    <button class="nav-btn" onclick="showForm('restaurant')">Restaurant</button>
+    <button class="nav-btn" onclick="showForm('menu')">Menu</button>
+    <button class="nav-btn" onclick="showForm('order')">Order</button>
+  </nav>
+
+  <!-- Customer Form -->
+  <div id="customer" class="form-container active">
+    <h2>👤 Customer Management</h2>
+    
+    <div class="search-container">
+      <input type="text" id="customerSearch" placeholder="Search customers..." class="search-input">
+      <button onclick="searchCustomers()" class="search-btn">Search</button>
+    </div>
+    
+    <form id="customerForm">
+      <input type="hidden" id="customerId">
+      <div class="form-row">
+        <div class="form-group">
+          <input type="text" id="customerName" placeholder="Full Name" required />
+        </div>
+        <div class="form-group">
+          <input type="email" id="customerEmail" placeholder="Email Address" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <input type="text" id="customerPhone" placeholder="Phone Number" required />
+        </div>
+        <div class="form-group">
+          <textarea id="customerAddress" placeholder="Delivery Address" required></textarea>
+        </div>
+      </div>
+      <div class="form-row">
+        <button type="submit" id="customerSubmit">Add Customer</button>
+        <button type="button" onclick="resetCustomerForm()" style="background-color: #666;">Reset</button>
+      </div>
+    </form>
+    
+    <table id="customersTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- Restaurant Form -->
+  <div id="restaurant" class="form-container">
+    <h2>🏪 Restaurant Management</h2>
+    
+    <div class="search-container">
+      <input type="text" id="restaurantSearch" placeholder="Search restaurants..." class="search-input">
+      <button onclick="searchRestaurants()" class="search-btn">Search</button>
+    </div>
+    
+    <form id="restaurantForm">
+      <input type="hidden" id="restaurantId">
+      <div class="form-row">
+        <div class="form-group">
+          <input type="text" id="restaurantName" placeholder="Restaurant Name" required />
+        </div>
+        <div class="form-group">
+          <input type="text" id="restaurantLocation" placeholder="Location" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <input type="text" id="restaurantContact" placeholder="Contact Number" required />
+        </div>
+        <div class="form-group">
+          <button type="submit" id="restaurantSubmit">Add Restaurant</button>
+          <button type="button" onclick="resetRestaurantForm()" style="background-color: #666;">Reset</button>
+        </div>
+      </div>
+    </form>
+    
+    <table id="restaurantsTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Location</th>
+          <th>Contact</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- Menu Form -->
+  <div id="menu" class="form-container">
+    <h2>📋 Menu Management</h2>
+    
+    <div class="search-container">
+      <input type="text" id="menuSearch" placeholder="Search menu items..." class="search-input">
+      <button onclick="searchMenuItems()" class="search-btn">Search</button>
+    </div>
+    
+    <form id="menuForm">
+      <input type="hidden" id="menuItemId">
+      <div class="form-row">
+        <div class="form-group">
+          <select id="menuRestaurantId" required>
+            <option value="">Select Restaurant</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <input type="text" id="menuItemName" placeholder="Item Name" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <input type="number" id="menuItemPrice" placeholder="Price" step="0.01" required />
+        </div>
+        <div class="form-group">
+          <select id="menuItemAvailability" required>
+            <option value="1">Available</option>
+            <option value="0">Not Available</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <button type="submit" id="menuSubmit">Add Menu Item</button>
+        <button type="button" onclick="resetMenuForm()" style="background-color: #666;">Reset</button>
+      </div>
+    </form>
+    
+    <table id="menuTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Restaurant</th>
+          <th>Item Name</th>
+          <th>Price</th>
+          <th>Available</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- Order Form -->
+  <div id="order" class="form-container">
+    <h2>📦 Order Management</h2>
+    
+    <div class="search-container">
+      <input type="text" id="orderSearch" placeholder="Search orders..." class="search-input">
+      <button onclick="searchOrders()" class="search-btn">Search</button>
+    </div>
+    
+    <form id="orderForm">
+      <input type="hidden" id="orderId">
+      <div class="form-row">
+        <div class="form-group">
+          <select id="orderCustomerId" required>
+            <option value="">Select Customer</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <select id="orderRestaurantId" required>
+            <option value="">Select Restaurant</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <input type="number" id="orderTotalAmount" placeholder="Total Amount" step="0.01" required />
+        </div>
+        <div class="form-group">
+          <select id="orderStatus" required>
+            <option value="Pending">Pending</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Preparing">Preparing</option>
+            <option value="Out for Delivery">Out for Delivery</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <button type="submit" id="orderSubmit">Add Order</button>
+        <button type="button" onclick="resetOrderForm()" style="background-color: #666;">Reset</button>
+      </div>
+    </form>
+    
+    <table id="ordersTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Customer</th>
+          <th>Restaurant</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+    // Global variables to store data
+    let customers = [];
+    let restaurants = [];
+    let menuItems = [];
+    let orders = [];
+    
+    // Initialize the application when DOM is loaded
+    document.addEventListener('DOMContentLoaded', function() {
+      loadCustomers();
+      loadRestaurants();
+      loadMenuItems();
+      loadOrders();
+      
+      // Set up form event listeners
+      document.getElementById('customerForm').addEventListener('submit', handleCustomerSubmit);
+      document.getElementById('restaurantForm').addEventListener('submit', handleRestaurantSubmit);
+      document.getElementById('menuForm').addEventListener('submit', handleMenuSubmit);
+      document.getElementById('orderForm').addEventListener('submit', handleOrderSubmit);
+    });
+    
+    // Show the selected form and hide others
+    function showForm(formId) {
+      document.querySelectorAll('.form-container').forEach(div => div.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById(formId).classList.add('active');
+      event.target.classList.add('active');
+    }
+    
+    // ========== CUSTOMER FUNCTIONS ==========
+    async function loadCustomers() {
+      try {
+        const response = await fetch('/customers');
+        customers = await response.json();
+        renderCustomersTable();
+      } catch (err) {
+        alert('Error loading customers: ' + err.message);
+      }
+    }
+    
+    function renderCustomersTable(filteredCustomers = null) {
+      const data = filteredCustomers || customers;
+      const tbody = document.querySelector('#customersTable tbody');
+      tbody.innerHTML = '';
+      
+      data.forEach(customer => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${customer.CustomerID}</td>
+          <td>${customer.Name}</td>
+          <td>${customer.Email}</td>
+          <td>${customer.PhoneNo}</td>
+          <td>
+            <button class="action-btn view-btn" onclick="viewCustomer(${customer.CustomerID})">View</button>
+            <button class="action-btn edit-btn" onclick="editCustomer(${customer.CustomerID})">Edit</button>
+            <button class="action-btn delete-btn" onclick="deleteCustomer(${customer.CustomerID})">Delete</button>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+    
+    function searchCustomers() {
+      const searchTerm = document.getElementById('customerSearch').value.toLowerCase();
+      const filtered = customers.filter(c => 
+        c.Name.toLowerCase().includes(searchTerm) || 
+        c.Email.toLowerCase().includes(searchTerm) ||
+        c.PhoneNo.toLowerCase().includes(searchTerm));
+      renderCustomersTable(filtered);
+    }
+    
+    async function handleCustomerSubmit(e) {
+      e.preventDefault();
+      
+      const customer = {
+        name: document.getElementById('customerName').value,
+        email: document.getElementById('customerEmail').value,
+        phone: document.getElementById('customerPhone').value,
+        address: document.getElementById('customerAddress').value
+      };
+      
+      const customerId = document.getElementById('customerId').value;
+      const method = customerId ? 'PUT' : 'POST';
+      const url = customerId ? `/customers/${customerId}` : '/customers';
+      
+      try {
+        const response = await fetch(url, {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(customer)
+        });
+        
+        const result = await response.json();
+        if (result.error) throw new Error(result.error);
+        
+        loadCustomers();
+        resetCustomerForm();
+        alert(customerId ? 'Customer updated successfully!' : 'Customer added successfully!');
+      } catch (err) {
+        alert('Error: ' + err.message);
+      }
+    }
+    
+    function viewCustomer(id) {
+      const customer = customers.find(c => c.CustomerID == id);
+      if (!customer) return;
+      
+      alert(`Customer Details:\n\nID: ${customer.CustomerID}\nName: ${customer.Name}\nEmail: ${customer.Email}\nPhone: ${customer.PhoneNo}\nAddress: ${customer.Address}`);
+    }
+    
+    function editCustomer(id) {
+      const customer = customers.find(c => c.CustomerID == id);
+      if (!customer) return;
+      
+      document.getElementById('customerId').value = customer.CustomerID;
+      document.getElementById('customerName').value = customer.Name;
+      document.getElementById('customerEmail').value = customer.Email;
+      document.getElementById('customerPhone').value = customer.PhoneNo;
+      document.getElementById('customerAddress').value = customer.Address;
+      document.getElementById('customerSubmit').textContent = 'Update Customer';
+    }
+    
+    async function deleteCustomer(id) {
+      if (!confirm('Are you sure you want to delete this customer?')) return;
+      
+      try {
+        const response = await fetch(`/customers/${id}`, { method: 'DELETE' });
+        const result = await response.json();
+        if (result.error) throw new Error(result.error);
+        
+        loadCustomers();
+        alert('Customer deleted successfully!');
+      } catch (err) {
+        alert('Error: ' + err.message);
+      }
+    }
+    
+    function resetCustomerForm() {
+      document.getElementById('customerForm').reset();
+      document.getElementById('customerId').value = '';
+      document.getElementById('customerSubmit').textContent = 'Add Customer';
+    }
+    
+    // ========== RESTAURANT FUNCTIONS ==========
+    async function loadRestaurants() {
+      try {
+        const response = await fetch('/restaurants');
+        restaurants = await response.json();
+        renderRestaurantsTable();
+        
+        // Populate restaurant dropdowns in other forms
+        const restaurantDropdowns = [
+          document.getElementById('menuRestaurantId'),
+          document.getElementById('orderRestaurantId')
+        ];
+        
+        restaurantDropdowns.forEach(dropdown => {
+          if (dropdown) {
+            dropdown.innerHTML = '<option value="">Select Restaurant</option>' + 
+              restaurants.map(r => `<option value="${r.RestaurantID}">${r.Name}</option>`).join('');
+          }
+        });
+      } catch (err) {
+        alert('Error loading restaurants: ' + err.message);
+      }
+    }
+    
+    function renderRestaurantsTable(filteredRestaurants = null) {
+      const data = filteredRestaurants || restaurants;
+      const tbody = document.querySelector('#restaurantsTable tbody');
+      tbody.innerHTML = '';
+      
+      data.forEach(restaurant => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${restaurant.RestaurantID}</td>
+          <td>${restaurant.Name}</td>
+          <td>${restaurant.Location}</td>
+          <td>${restaurant.ContactNo}</td>
+          <td>
+            <button class="action-btn view-btn" onclick="viewRestaurant(${restaurant.RestaurantID})">View</button>
+            <button class="action-btn edit-btn" onclick="editRestaurant(${restaurant.RestaurantID})">Edit</button>
+            <button class="action-btn delete-btn" onclick="deleteRestaurant(${restaurant.RestaurantID})">Delete</button>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+    
+    function searchRestaurants() {
+      const searchTerm = document.getElementById('restaurantSearch').value.toLowerCase();
+      const filtered = restaurants.filter(r => 
+        r.Name.toLowerCase().includes(searchTerm) || 
+        r.Location.toLowerCase().includes(searchTerm) ||
+        r.ContactNo.toLowerCase().includes(searchTerm));
+      renderRestaurantsTable(filtered);
+    }
+    
+    async function handleRestaurantSubmit(e) {
+      e.preventDefault();
+      
+      const restaurant = {
+        name: document.getElementById('restaurantName').value,
+        location: document.getElementById('restaurantLocation').value,
+        contactNo: document.getElementById('restaurantContact').value
+      };
+      
+      const restaurantId = document.getElementById('restaurantId').value;
+      const method = restaurantId ? 'PUT' : 'POST';
+      const url = restaurantId ? `/restaurants/${restaurantId}` : '/restaurants';
+      
+      try {
+        const response = await fetch(url, {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(restaurant)
+        });
+        
+        const result = await response.json();
+        if (result.error) throw new Error(result.error);
+        
+        loadRestaurants();
+        resetRestaurantForm();
+        alert(restaurantId ? 'Restaurant updated successfully!' : 'Restaurant added successfully!');
+      } catch (err) {
+        alert('Error: ' + err.message);
+      }
+    }
+    
+    function viewRestaurant(id) {
+      const restaurant = restaurants.find(r => r.RestaurantID == id);
+      if (!restaurant) return;
+      
+      alert(`Restaurant Details:\n\nID: ${restaurant.RestaurantID}\nName: ${restaurant.Name}\nLocation: ${restaurant.Location}\nContact: ${restaurant.ContactNo}`);
+    }
+    
+    function editRestaurant(id) {
+      const restaurant = restaurants.find(r => r.RestaurantID == id);
+      if (!restaurant) return;
+      
+      document.getElementById('restaurantId').value = restaurant.RestaurantID;
+      document.getElementById('restaurantName').value = restaurant.Name;
+      document.getElementById('restaurantLocation').value = restaurant.Location;
+      document.getElementById('restaurantContact').value = restaurant.ContactNo;
+      document.getElementById('restaurantSubmit').textContent = 'Update Restaurant';
+    }
+    
+    async function deleteRestaurant(id) {
+      if (!confirm('Are you sure you want to delete this restaurant?')) return;
+      
+      try {
+        const response = await fetch(`/restaurants/${id}`, { method: 'DELETE' });
+        const result = await response.json();
+        if (result.error) throw new Error(result.error);
+        
+        loadRestaurants();
+        alert('Restaurant deleted successfully!');
+      } catch (err) {
+        alert('Error: ' + err.message);
+      }
+    }
+    
+    function resetRestaurantForm() {
+      document.getElementById('restaurantForm').reset();
+      document.getElementById('restaurantId').value = '';
+      document.getElementById('restaurantSubmit').textContent = 'Add Restaurant';
+    }
+    
+    // ========== MENU ITEM FUNCTIONS ==========
+    async function loadMenuItems() {
+      try {
+        const response = await fetch('/menu-items');
+        menuItems = await response.json();
+        renderMenuTable();
+      } catch (err) {
+        alert('Error loading menu items: ' + err.message);
+      }
+    }
+    
+    function renderMenuTable(filteredItems = null) {
+      const data = filteredItems || menuItems;
+      const tbody = document.querySelector('#menuTable tbody');
+      tbody.innerHTML = '';
+      
+      data.forEach(item => {
+        const restaurant = restaurants.find(r => r.RestaurantID == item.RestaurantID) || {};
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${item.ItemID}</td>
+          <td>${restaurant.Name || 'Unknown'}</td>
+          <td>${item.Item_Name}</td>
+          <td>$${item.Price.toFixed(2)}</td>
+          <td>${item.Availability ? 'Yes' : 'No'}</td>
+          <td>
+            <button class="action-btn view-btn" onclick="viewMenuItem(${item.ItemID})">View</button>
+            <button class="action-btn edit-btn" onclick="editMenuItem(${item.ItemID})">Edit</button>
+            <button class="action-btn delete-btn" onclick="deleteMenuItem(${item.ItemID})">Delete</button>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+    
+    function searchMenuItems() {
+      const searchTerm = document.getElementById('menuSearch').value.toLowerCase();
+      const filtered = menuItems.filter(m => 
+        m.Item_Name.toLowerCase().includes(searchTerm));
+      renderMenuTable(filtered);
+    }
+    
+    async function handleMenuSubmit(e) {
+      e.preventDefault();
+      
+      const menuItem = {
+        restaurantId: document.getElementById('menuRestaurantId').value,
+        itemName: document.getElementById('menuItemName').value,
+        price: document.getElementById('menuItemPrice').value,
+        availability: document.getElementById('menuItemAvailability').value
+      };
+      
+      const itemId = document.getElementById('menuItemId').value;
+      const method = itemId ? 'PUT' : 'POST';
+      const url = itemId ? `/menu-items/${itemId}` : '/menu-items';
+      
+      try {
+        const response = await fetch(url, {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(menuItem)
+        });
+        
+        const result = await response.json();
+        if (result.error) throw new Error(result.error);
+        
+        loadMenuItems();
+        resetMenuForm();
+        alert(itemId ? 'Menu item updated successfully!' : 'Menu item added successfully!');
+      } catch (err) {
+        alert('Error: ' + err.message);
+      }
+    }
+    
+    function viewMenuItem(id) {
+      const item = menuItems.find(m => m.ItemID == id);
+      if (!item) return;
+      
+      const restaurant = restaurants.find(r => r.RestaurantID == item.RestaurantID) || {};
+      
+      alert(`Menu Item Details:\n\nID: ${item.ItemID}\nRestaurant: ${restaurant.Name || 'Unknown'}\nItem Name: ${item.Item_Name}\nPrice: $${item.Price.toFixed(2)}\nAvailable: ${item.Availability ? 'Yes' : 'No'}`);
+    }
+    
+    function editMenuItem(id) {
+      const item = menuItems.find(m => m.ItemID == id);
+      if (!item) return;
+      
+      document.getElementById('menuItemId').value = item.ItemID;
+      document.getElementById('menuRestaurantId').value = item.RestaurantID;
+      document.getElementById('menuItemName').value = item.Item_Name;
+      document.getElementById('menuItemPrice').value = item.Price;
+      document.getElementById('menuItemAvailability').value = item.Availability ? '1' : '0';
+      document.getElementById('menuSubmit').textContent = 'Update Menu Item';
+    }
+    
+    async function deleteMenuItem(id) {
+      if (!confirm('Are you sure you want to delete this menu item?')) return;
+      
+      try {
+        const response = await fetch(`/menu-items/${id}`, { method: 'DELETE' });
+        const result = await response.json();
+        if (result.error) throw new Error(result.error);
+        
+        loadMenuItems();
+        alert('Menu item deleted successfully!');
+      } catch (err) {
+        alert('Error: ' + err.message);
+      }
+    }
+    
+    function resetMenuForm() {
+      document.getElementById('menuForm').reset();
+      document.getElementById('menuItemId').value = '';
+      document.getElementById('menuSubmit').textContent = 'Add Menu Item';
+    }
+    
+    // ========== ORDER FUNCTIONS ==========
+    async function loadOrders() {
+      try {
+        const response = await fetch('/orders');
+        orders = await response.json();
+        renderOrdersTable();
+        
+        // Populate customer dropdown
+        const customerDropdown = document.getElementById('orderCustomerId');
+        if (customerDropdown) {
+          customerDropdown.innerHTML = '<option value="">Select Customer</option>' + 
+            customers.map(c => `<option value="${c.CustomerID}">${c.Name}</option>`).join('');
+        }
+      } catch (err) {
+        alert('Error loading orders: ' + err.message);
+      }
+    }
+    
+    function renderOrdersTable(filteredOrders = null) {
+      const data = filteredOrders || orders;
+      const tbody = document.querySelector('#ordersTable tbody');
+      tbody.innerHTML = '';
+      
+      data.forEach(order => {
+        const customer = customers.find(c => c.CustomerID == order.CustomerID) || {};
+        const restaurant = restaurants.find(r => r.RestaurantID == order.RestaurantID) || {};
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${order.OrderID}</td>
+          <td>${customer.Name || 'Unknown'}</td>
+          <td>${restaurant.Name || 'Unknown'}</td>
+          <td>$${order.TotalAmount.toFixed(2)}</td>
+          <td>${order.Status}</td>
+          <td>
+            <button class="action-btn view-btn" onclick="viewOrder(${order.OrderID})">View</button>
+            <button class="action-btn edit-btn" onclick="editOrder(${order.OrderID})">Edit</button>
+            <button class="action-btn delete-btn" onclick="deleteOrder(${order.OrderID})">Delete</button>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+    
+    function searchOrders() {
+      const searchTerm = document.getElementById('orderSearch').value.toLowerCase();
+      const filtered = orders.filter(o => 
+        o.Status.toLowerCase().includes(searchTerm));
+      renderOrdersTable(filtered);
+    }
+    
+    async function handleOrderSubmit(e) {
+      e.preventDefault();
+      
+      const order = {
+        customerId: document.getElementById('orderCustomerId').value,
+        restaurantId: document.getElementById('orderRestaurantId').value,
+        totalAmount: document.getElementById('orderTotalAmount').value,
+        status: document.getElementById('orderStatus').value
+      };
+      
+      const orderId = document.getElementById('orderId').value;
+      const method = orderId ? 'PUT' : 'POST';
+      const url = orderId ? `/orders/${orderId}` : '/orders';
+      
+      try {
+        const response = await fetch(url, {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(order)
+        });
+        
+        const result = await response.json();
+        if (result.error) throw new Error(result.error);
+        
+        loadOrders();
+        resetOrderForm();
+        alert(orderId ? 'Order updated successfully!' : 'Order added successfully!');
+      } catch (err) {
+        alert('Error: ' + err.message);
+      }
+    }
+    
+    function viewOrder(id) {
+      const order = orders.find(o => o.OrderID == id);
+      if (!order) return;
+      
+      const customer = customers.find(c => c.CustomerID == order.CustomerID) || {};
+      const restaurant = restaurants.find(r => r.RestaurantID == order.RestaurantID) || {};
+      
+      alert(`Order Details:\n\nID: ${order.OrderID}\nCustomer: ${customer.Name || 'Unknown'}\nRestaurant: ${restaurant.Name || 'Unknown'}\nAmount: $${order.TotalAmount.toFixed(2)}\nStatus: ${order.Status}`);
+    }
+    
+    function editOrder(id) {
+      const order = orders.find(o => o.OrderID == id);
+      if (!order) return;
+      
+      document.getElementById('orderId').value = order.OrderID;
+      document.getElementById('orderCustomerId').value = order.CustomerID;
+      document.getElementById('orderRestaurantId').value = order.RestaurantID;
+      document.getElementById('orderTotalAmount').value = order.TotalAmount;
+      document.getElementById('orderStatus').value = order.Status;
+      document.getElementById('orderSubmit').textContent = 'Update Order';
+    }
+    
+    async function deleteOrder(id) {
+      if (!confirm('Are you sure you want to delete this order?')) return;
+      
+      try {
+        const response = await fetch(`/orders/${id}`, { method: 'DELETE' });
+        const result = await response.json();
+        if (result.error) throw new Error(result.error);
+        
+        loadOrders();
+        alert('Order deleted successfully!');
+      } catch (err) {
+        alert('Error: ' + err.message);
+      }
+    }
+    
+    function resetOrderForm() {
+      document.getElementById('orderForm').reset();
+      document.getElementById('orderId').value = '';
+      document.getElementById('orderSubmit').textContent = 'Add Order';
+    }
+  </script>
+</body>
+</html>
